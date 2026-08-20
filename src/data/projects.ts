@@ -63,8 +63,8 @@ export const projects: Project[] = [
       { layer: 'Inference', detail: 'Gemini API called server-side only, constrained to retrieved passages' },
       { layer: 'Learning module', detail: 'Unity build embedded in the app for the misinformation-literacy mini-course' },
     ],
-    links: { github: 'https://github.com/clarknormor/lumenfact', caseStudy: true },
-    featured: true,
+    links: { github: 'https://github.com/clarknormor/lumenfact', caseStudy: false },
+    featured: false,
   },
 
   {
@@ -177,8 +177,8 @@ export const projects: Project[] = [
       { layer: 'Assets', detail: 'Blender pipeline with polygon budgets, baked lighting, and three LOD tiers' },
       { layer: 'Caching', detail: 'Local persistence layer so downloaded sites survive loss of signal' },
     ],
-    links: { github: 'https://github.com/clarknormor/ar-history-explorer', caseStudy: true },
-    featured: true,
+    links: { github: 'https://github.com/clarknormor/ar-history-explorer', caseStudy: false },
+    featured: false,
   },
 
   {
@@ -234,8 +234,8 @@ export const projects: Project[] = [
       { layer: 'Data', detail: 'MySQL: normalised recipe, ingredient, alias and user tables with covering indexes' },
       { layer: 'Media', detail: 'Server-side image validation, resizing and content-type checks on upload' },
     ],
-    links: { github: 'https://github.com/clarknormor/eatsy', demo: '#', caseStudy: true },
-    featured: true,
+    links: { github: 'https://github.com/clarknormor/eatsy', demo: '#', caseStudy: false },
+    featured: false,
   },
 ];
 
