@@ -1,0 +1,14 @@
+---
+import Arrow from './Arrow.astro';
+import { projectPicture } from '../data/pictures';
+const { slug, items } = Astro.props as { slug: string; items: { file: string; label: string }[] };
+const pics = (await Promise.all(items.map(async (i) => ({ ...i, p: await projectPicture(slug, i.file) })))).filter((i) => i.p);
+---
+<div class="gallery">
+  {pics.map((i, n) => <button data-open={n} data-full={i.p!.url} data-label={i.label} aria-label={`See larger: ${i.label}`}><img src={i.p!.small} width={i.p!.w} height={i.p!.h} alt="" loading="lazy" /><span>{i.label}</span></button>)}
+</div>
+<dialog class="box" aria-label="Larger picture">
+  <img alt="" /><p></p>
+  <Arrow back data-turn="-1" aria-label="Previous picture" /><Arrow data-turn="1" aria-label="Next picture" />
+  <button class="close" data-close>Close</button>
+</dialog>

@@ -1,0 +1,6 @@
+---
+import { logo } from '../data/logos';
+const { name, size = 22 } = Astro.props as { name: string; size?: number };
+const l = logo(name);
+---
+{l && <img class:list={['logo', { flip: l.flip }]} src={l.url} alt="" width={size} height={size} loading="lazy" />}

@@ -1,0 +1,18 @@
+---
+import Page from '../layouts/Page.astro';
+import Logo from '../components/Logo.astro';
+import { projects } from '../data/projects';
+import { awards, me, path, resumeSkills } from '../data/site';
+---
+<Page title="Resume" about={`Resume of ${me.name}.`}>
+  <section class="soft"><div class="wide page-top resume">
+    <div class="head"><a class="back" href="/">Back to home</a>{me.resumePdf ? <a class="btn" href={me.resumePdf} download>Download PDF</a> : <button class="btn" onclick="print()">Print or save as PDF</button>}</div>
+    <article class="sheet">
+      <header><h1>{me.name}</h1><p>{me.role}</p><p class="reach"><a href={`mailto:${me.email}`}>{me.email}</a><a href={me.github}><Logo name="GitHub" size={18} />{me.github.split('/').pop()}</a><a href={me.linkedin}><Logo name="LinkedIn" size={18} />clark-kirby-normor</a></p></header>
+      <section><h2>Education and experience</h2><div>{path.map((j) => <div><p class="pair"><strong>{j.what}, {j.where}</strong><span>{j.when}</span></p>{j.more && <p>{j.more}</p>}</div>)}</div></section>
+      <section><h2>Projects</h2><div>{projects.map((p) => <div><p class="pair"><strong><a href={`/projects/${p.slug}/`}>{p.name}</a></strong><span>{p.year}</span></p><p>{p.line}</p><p>{p.stack.join(', ')}</p></div>)}</div></section>
+      <section><h2>Skills</h2><div>{resumeSkills.map((s) => <p><strong>{s.name}</strong><br />{s.list}</p>)}</div></section>
+      <section><h2>Awards and certificates</h2><div>{awards.map((a) => <p class="pair"><strong>{a.big === 'Top 4' ? `Top 4, ${a.name}` : a.big === 'ITS' ? 'IT Specialist, Python and Networking' : a.name}</strong><span>{a.from}</span></p>)}</div></section>
+    </article>
+  </div></section>
+</Page>

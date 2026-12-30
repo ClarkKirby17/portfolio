@@ -1,12 +1,9 @@
 node_modules
 dist
-dist-ssr
+.astro
 *.local
 .env
-.env.local
-.env.*.local
+.env.*
 .vercel
 .DS_Store
 *.log
-.vscode/*
-!.vscode/extensions.json

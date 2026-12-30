@@ -1,0 +1,59 @@
+---
+import Page from '../../layouts/Page.astro';
+import Shot from '../../components/Shot.astro';
+import Slider from '../../components/Slider.astro';
+import Badges from '../../components/Badges.astro';
+import Walkthrough from '../../components/Walkthrough.astro';
+import Gallery from '../../components/Gallery.astro';
+import Logo from '../../components/Logo.astro';
+import { projects, type Project } from '../../data/projects';
+import { showMissing } from '../../data/site';
+export const getStaticPaths = () => projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, before: projects.at(i - 1), after: projects[(i + 1) % projects.length] } }));
+const { project: p, before, after } = Astro.props as { project: Project; before: Project; after: Project };
+const has = p.links.live || p.links.github || p.links.download;
+---
+<Page title={p.name} about={p.line}>
+  <section class="wide page-top">
+    <a class="back" href="/#projects">Back to featured projects</a>
+    <div class="head"><div><h1>{p.name}</h1><p class="kind">{p.category}, {p.year}</p></div>
+      {has && <p class="buttons">{p.links.live && <a class="btn" href={p.links.live}>Visit website</a>}{p.links.download && <a class="btn" href={p.links.download}>Download for Android</a>}{p.links.github && <a class="btn line" href={p.links.github}><Logo name="GitHub" />GitHub</a>}</p>}</div>
+    <p class="lead">{p.line}</p>
+    <Slider slug={p.slug} pages={p.gallery} label={p.name} name={`pic-${p.slug}`} />
+    {p.coverNote && <p class="note">{p.coverNote}</p>}
+    <div class="brief"><div><h2 class="small">Overview</h2><p>{p.overview}</p></div><div><h2 class="small">Who it’s for</h2><p>{p.who}</p></div><div><h2 class="small">Built with</h2><Badges names={p.stack} /></div></div>
+  </section>
+
+  <section class="soft"><div class="wide roomy two why"><div data-pop><h2>The problem</h2><p>{p.problem}</p></div><div data-pop><h2>The solution</h2><p>{p.solution}</p></div></div></section>
+
+  <section class="wide roomy">
+    <h2 data-pop>Key features</h2>
+    <div class="stack features">{p.features.map((f) => <div class:list={['big', { solo: !f.pic.file && !showMissing }]} data-pop><Shot slug={p.slug} pic={f.pic} /><div><h3>{f.title}</h3><p>{f.text}</p></div></div>)}</div>
+  </section>
+
+  <section class="soft"><div class="wide roomy">
+    <h2 data-pop>How to use it</h2>
+    {p.access && <p class="lead" data-pop>{p.access}</p>}
+    {p.walkthrough.map((w) => <Walkthrough slug={p.slug} steps={w.steps} role={w.role} />)}
+  </div></section>
+
+  <section class="wide roomy">
+    <h2 data-pop>How I built it</h2>
+    {p.flow && <ol class="flow" data-pop>{p.flow.map((f) => <li><strong>{f.name}</strong><span>{f.text}</span></li>)}</ol>}
+    <dl class="tech">{p.tech.map((t) => <div data-pop><dt>{t.title}</dt><dd>{t.text}</dd></div>)}</dl>
+  </section>
+
+  {(p.challenges.length > 0 || showMissing) && <section class="soft"><div class="wide roomy">
+    <h2 data-pop>Challenges and solutions</h2>
+    {p.challenges.length === 0 && <p class="todo">To add: one hard problem you solved in this project</p>}
+    {p.challenges.map((c) => <div class="challenge" data-pop><h3>{c.title}</h3><dl><div><dt>The problem</dt><dd>{c.what}</dd></div><div><dt>Why it was hard</dt><dd>{c.why}</dd></div><div><dt>What fixed it</dt><dd>{c.how}</dd></div>{(c.learned || showMissing) && <div><dt>What I learned</dt><dd>{c.learned ?? <span class="todo">To add: one sentence in your own words</span>}</dd></div>}</dl></div>)}
+  </div></section>}
+
+  <section class="wide roomy two">
+    <div data-pop><h2>My part</h2>{p.team && <p class="lead">{p.team} I worked on:</p>}<ul class="plain">{p.contributions.map((c) => <li>{c}</li>)}</ul></div>
+    {(p.lessons.length > 0 || showMissing) && <div data-pop><h2>What I learned</h2>{p.lessons.length ? <ul class="plain">{p.lessons.map((l) => <li>{l}</li>)}</ul> : <p class="todo">To add: two or three lessons in your own words</p>}</div>}
+  </section>
+
+  <section class="soft"><div class="wide roomy"><h2 data-pop>Gallery</h2><Gallery slug={p.slug} items={p.gallery} /></div></section>
+
+  <nav class="wide turn" aria-label="More projects"><a href={`/projects/${before.slug}/`}><span>Previous project</span><strong>{before.name}</strong></a><a href="/#projects"><span>Back to</span><strong>Featured projects</strong></a><a href={`/projects/${after.slug}/`}><span>Next project</span><strong>{after.name}</strong></a></nav>
+</Page>

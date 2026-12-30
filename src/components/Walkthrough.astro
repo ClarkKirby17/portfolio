@@ -1,0 +1,15 @@
+---
+import Shot from './Shot.astro';
+import Arrow from './Arrow.astro';
+import type { Step } from '../data/projects';
+const { slug, steps, role } = Astro.props as { slug: string; steps: Step[]; role?: string };
+---
+<div class="walk" data-show>
+  <div class="walk-head">
+    {role ? <h3>{role}</h3> : <span></span>}
+    <div class="arrows"><span data-count aria-live="polite">1 of {steps.length}</span><Arrow back data-go="-1" aria-label="Previous step" /><Arrow data-go="1" aria-label="Next step" /></div>
+  </div>
+  <div class="track" tabindex="0" role="group" aria-label={`Steps${role ? ` for the ${role.toLowerCase()}` : ''}`}>
+    {steps.map((s, i) => <div class="slide"><Shot slug={slug} pic={s.pic} number={i + 1} /><div class="say"><b>{i + 1}</b><div><h4>{s.title}</h4><p>{s.text}</p></div></div></div>)}
+  </div>
+</div>

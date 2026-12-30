@@ -1,0 +1,13 @@
+---
+// One picture in a 16:9 frame. Wide pictures fill it, phone screens sit in a phone, and missing ones say what to add.
+import { projectPicture } from '../data/pictures';
+import { showMissing } from '../data/site';
+import type { Pic } from '../data/projects';
+const { slug, pic, number, lazy = true, name } = Astro.props as { slug: string; pic: Pic; number?: number; lazy?: boolean; name?: string };
+const p = await projectPicture(slug, pic.file);
+const kind = !p ? 'none' : p.wide ? 'full' : p.w / p.h < 0.62 ? 'phone' : 'art';
+---
+<div class={`shot ${kind}${pic.low ? " low" : ""}`} style={name ? `view-transition-name: ${name}` : undefined}>
+  {p ? <img src={p.url} srcset={p.wide ? `${p.small} 800w, ${p.url} ${Math.min(p.w, 1600)}w` : undefined} sizes={p.wide ? '(max-width: 760px) 92vw, 1100px' : undefined} width={p.w} height={p.h} alt={pic.alt} loading={lazy ? 'lazy' : 'eager'} />
+    : showMissing ? <p class="todo">To add: a picture of {pic.alt}</p> : number ? <b aria-hidden="true">{number}</b> : null}
+</div>

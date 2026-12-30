@@ -1,0 +1,17 @@
+---
+import Shot from './Shot.astro';
+import Logo from './Logo.astro';
+import type { Project } from '../data/projects';
+const { project: p } = Astro.props as { project: Project };
+const url = `/projects/${p.slug}/`;
+---
+<article class="big card" data-pop>
+  <a href={url} tabindex="-1" aria-hidden="true"><Shot slug={p.slug} pic={p.cover} name={`pic-${p.slug}`} /></a>
+  <div>
+    <p class="kind">{p.category}, {p.year}</p>
+    <h3>{p.name}</h3>
+    <p class="line">{p.line}</p>
+    <p class="logos">{p.stack.map((n) => <Logo name={n} size={30} />)}</p>
+    <p class="links"><a href={url}>View case study</a>{p.links.live && <a href={p.links.live}>Live demo</a>}{p.links.github && <a href={p.links.github}>GitHub</a>}</p>
+  </div>
+</article>

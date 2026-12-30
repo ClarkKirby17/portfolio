@@ -1,0 +1,5 @@
+---
+import Logo from './Logo.astro';
+const { names } = Astro.props as { names: string[] };
+---
+<ul class="badges">{names.map((n) => <li><Logo name={n} size={22} />{n}</li>)}</ul>

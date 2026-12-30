@@ -1,0 +1,18 @@
+---
+// The pages of an app, with an arrow on each side and circles underneath.
+import Shot from './Shot.astro';
+import Arrow from './Arrow.astro';
+const { slug, pages, name, label } = Astro.props as { slug: string; pages: { file: string; label: string }[]; name?: string; label: string };
+---
+<div class="slider" data-show>
+  <div class="frame">
+    <div class="track" tabindex="0" role="group" aria-label={`Pages of ${label}`}>
+      {pages.map((p, i) => <div class="slide"><Shot slug={slug} pic={{ file: p.file, alt: `${label}: ${p.label}` }} lazy={i > 0} name={i === 0 ? name : undefined} /></div>)}
+    </div>
+    {pages.length > 1 && <><Arrow back data-go="-1" aria-label="Previous page" /><Arrow data-go="1" aria-label="Next page" /></>}
+  </div>
+  {pages.length > 1 && <div class="under">
+    <p aria-live="polite" data-label>{pages[0].label}</p>
+    <div class="dots">{pages.map((p, i) => <button data-to={i} data-name={p.label} aria-label={p.label} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
+  </div>}
+</div>

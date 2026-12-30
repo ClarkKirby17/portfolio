@@ -1,0 +1,16 @@
+---
+import Page from '../../layouts/Page.astro';
+import Shot from '../../components/Shot.astro';
+import Logo from '../../components/Logo.astro';
+import { projects } from '../../data/projects';
+---
+<Page title="Projects" about={`Projects by Clark Kirby Normor: ${projects.map((p) => p.name).join(', ')}.`}>
+  <section class="wide page-top">
+    <a class="back" href="/#projects">Back to home</a>
+    <h1>All projects</h1>
+    <div class="filters" role="group" aria-label="Show">{['', 'AR', 'Web', 'Mobile'].map((k) => <button class="btn line" data-kind={k} aria-pressed={String(!k)}>{k || 'All'}</button>)}</div>
+    <div class="rows">{projects.map((p) => <a class="row" href={`/projects/${p.slug}/`} data-kinds={p.kinds.join(' ')}>
+      <Shot slug={p.slug} pic={p.cover} name={`pic-${p.slug}`} /><span><strong>{p.name}</strong><span>{p.line}</span></span><span>{p.category}, {p.year}</span><span class="logos">{p.stack.slice(0, 5).map((n) => <Logo name={n} size={22} />)}</span>
+    </a>)}</div>
+  </section>
+</Page>

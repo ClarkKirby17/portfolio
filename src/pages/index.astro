@@ -1,0 +1,70 @@
+---
+import Page from '../layouts/Page.astro';
+import Logo from '../components/Logo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import { awardPicture, projectPicture } from '../data/pictures';
+import { projects } from '../data/projects';
+import { awards, facts, me, path, skills, tools } from '../data/site';
+const face = await getImage({ src: portrait, width: 720, format: 'webp', quality: 82 });
+// The moving wall behind your name uses the pictures from every project's gallery.
+const all = (await Promise.all(projects.flatMap((p) => p.gallery.map((g) => projectPicture(p.slug, g.file))))).filter((p) => p !== null);
+const col = (n: number) => [...all, ...all].filter((_, i) => i % 3 === n).slice(0, 6);
+const photos = await Promise.all(awards.map((a) => awardPicture(a.photo)));
+const icons = {
+  ar: '<path d="M4 16V4h12M48 4h12v12M60 48v12H48M16 60H4V48"/><path d="M32 15l15 8.500v17L32 49l-15-8.500v-17zM17 23.500 32 32l15-8.500M32 32v17"/>',
+  web: '<rect x="4" y="9" width="56" height="46" rx="5"/><path d="M4 21h56M12 15h.1M19 15h.1M25 31l-7 7 7 7M39 31l7 7-7 7M34 29l-4 18"/>',
+  mobile: '<rect x="16" y="3" width="32" height="58" rx="7"/><path d="M28 10h8M24 34l6 6 11-13"/>',
+  cap: '<path d="M32 12 4 25l28 13 28-13zM15 31v15c9 8 25 8 34 0V31M60 25v18"/>',
+  medal: '<path d="M22 4l10 18L42 4M14 4l12 20M50 4 38 24"/><circle cx="32" cy="42" r="17"/><path d="M28 38l5-4v17"/>',
+  flag: '<path d="M14 60V5M14 9h36l-8 12 8 12H14"/>',
+};
+---
+<Page about={`${me.name}. ${me.role}`}>
+  <section class="open inv">
+    <div class="wall" aria-hidden="true">{[0, 1, 2].map((n) => <div class={`c${n}`}>{col(n).map((p) => <img src={p.small} width={p.w} height={p.h} alt="" />)}</div>)}</div>
+    <div class="shade"></div>
+    <div class="hi">
+      <p class="hello">Hi, I’m</p>
+      <h1>{me.name}</h1>
+      <p class="role">{me.role}</p>
+      <p class="buttons"><a class="btn" href="#projects">See my projects</a><a class="btn line" href="/resume/">View full resume</a></p>
+      <p class="social"><a href={me.github} aria-label="GitHub"><Logo name="GitHub" size={30} /></a><a href={me.linkedin} aria-label="LinkedIn"><Logo name="LinkedIn" size={30} /></a></p>
+    </div>
+    <a class="down" href="#about" aria-label="Scroll to About me"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8 8 8-8" /></svg></a>
+  </section>
+
+  <section id="about" class="wide roomy about">
+    <div data-pop><img src={face.src} width="720" height="720" alt={me.name} /></div>
+    <div data-pop><h2>About me</h2><p class="lead">{me.about}</p></div>
+    <ul class="facts">{facts.map((f) => <li data-pop><svg viewBox="0 0 64 64" class="icon" aria-hidden="true" set:html={icons[f.icon]} /><strong>{f.text}</strong></li>)}</ul>
+  </section>
+
+  <section id="what" class="soft"><div class="wide roomy">
+    <h2 data-pop>What I do</h2>
+    <div class="three">{skills.map((s) => <div data-pop><svg viewBox="0 0 64 64" class="icon large" aria-hidden="true" set:html={icons[s.icon]} /><h3>{s.name}</h3><p>{s.text}</p></div>)}</div>
+  </div></section>
+
+  <section id="experience" class="wide roomy">
+    <h2 data-pop>Experience</h2>
+    <div class="two">{path.map((j) => <div class="job" data-pop><h3>{j.what}</h3><p>{j.where}<br />{j.when}</p>{j.more && <p>{j.more}</p>}</div>)}</div>
+    <h3 class="tools-title" data-pop>Tools I’ve worked with</h3>
+    <ul class="tiles">{tools.map((t) => <li data-pop><Logo name={t} size={72} /><span>{t}</span></li>)}</ul>
+  </section>
+
+  <section class="band inv"><div class="wide roomy" data-pop><h2>See my full resume</h2><p class="buttons"><a class="btn" href="/resume/">View full resume</a>{me.resumePdf && <a class="btn line" href={me.resumePdf} download>Download PDF</a>}</p></div></section>
+
+  <section id="projects" class="wide roomy">
+    <div class="head" data-pop><h2>Featured projects</h2><a class="btn line" href="/projects/">See all projects</a></div>
+    <div class="stack">{projects.slice(0, 4).map((p) => <ProjectCard project={p} />)}</div>
+  </section>
+
+  <section id="awards">
+    <div class="soft"><div class="wide awards-title"><h2 data-pop>Awards and certificates</h2></div></div>
+    {awards.map((a, i) => <div class:list={['prize', { soft: i % 2 === 0 }]}><div class="wide big">
+      <div data-pop>{photos[i] ? <img src={photos[i]!.url} width={photos[i]!.w} height={photos[i]!.h} alt={a.alt ?? a.name} loading="lazy" /> : <div class="say-big" aria-hidden="true"><span>{a.big}</span></div>}</div>
+      <div data-pop><h3>{a.name}</h3><p class="from">{a.from}</p><p>{a.text}</p></div>
+    </div></div>)}
+  </section>
+</Page>
