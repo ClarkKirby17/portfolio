@@ -19,7 +19,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 [hidden] { display: none !important; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 30; padding: 12px; background: var(--bg); }
-.wide { max-width: 1240px; margin: 0 auto; padding-left: max(20px, 4vw); padding-right: max(20px, 4vw); }
+.wide { max-width: 2000px; margin: 0 auto; padding-left: max(20px, 4vw); padding-right: max(20px, 4vw); }
 .roomy { padding-top: clamp(84px, 10vw, 130px); padding-bottom: clamp(84px, 10vw, 130px); }
 .soft { background: var(--soft); }
 .lead { font-size: clamp(20px, 2vw, 25px); line-height: 1.5; max-width: 46ch; margin-top: 24px; text-wrap: pretty; }
@@ -41,7 +41,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Top bar */
 body > header { position: sticky; top: 0; z-index: 20; }
-.top { max-width: 1240px; height: 64px; margin: 0 auto; padding: 0 max(20px, 4vw); display: flex; align-items: center; gap: 30px; font-size: 16px; }
+.top { max-width: 2000px; height: 64px; margin: 0 auto; padding: 0 max(20px, 4vw); display: flex; align-items: center; gap: 30px; font-size: 16px; }
 .name { margin-right: auto; display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 17px; font-weight: 700; text-decoration: none; }
 #menu { display: flex; gap: 34px; }
 #menu a { display: flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
@@ -54,8 +54,8 @@ body > header { position: sticky; top: 0; z-index: 20; }
 
 /* Opening */
 .open { position: relative; overflow: hidden; height: calc(100vh - 64px); height: calc(100svh - 64px); min-height: 580px; display: flex; align-items: center; }
-.hi { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 max(20px, 4vw) 40px; }
-.hi h1 { font-size: clamp(50px, 8vw, 116px); max-width: 7.5em; }
+.hi { position: relative; width: 100%; max-width: 2000px; margin: 0 auto; padding: 0 max(20px, 4vw) 40px; }
+.hi h1 { font-size: clamp(50px, 8vw, 150px); max-width: 7.5em; }
 .hello { font-size: clamp(24px, 2.8vw, 38px); font-weight: 500; margin-bottom: 14px; }
 .role { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.45; max-width: 32ch; margin: 22px 0 30px; }
 .social { display: flex; gap: 8px; margin: 22px 0 0 -8px; }
@@ -151,6 +151,8 @@ a:hover > .shot.full img, .row:hover .shot.full img { transform: scale(1.03); }
 .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .frame { position: relative; }
 .frame .shot.phone img { position: static; height: 94%; width: auto; border-width: 5px; border-radius: 22px; }
+.frame .shot, .walk .shot { width: 100%; max-height: 76vh; }
+.walk .shot.full img, .frame .shot.full img { object-fit: contain; object-position: 50% 50%; }
 .frame .track { border-radius: 12px; }
 .frame .arrow { position: absolute; top: 50%; left: 18px; margin-top: -28px; box-shadow: 0 0 0 1.5px var(--bg); }
 .frame .arrow + .arrow { left: auto; right: 18px; }
@@ -177,8 +179,12 @@ dt { font-weight: 700; }
 .challenge { margin-top: 64px; }
 .challenge h3 { font-size: clamp(26px, 2.8vw, 38px); letter-spacing: -.03em; }
 .challenge dl { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; margin-top: 24px; }
-.plain { margin-top: 24px; font-size: 20px; }
-.plain li { padding: 14px 0; border-top: 1.5px solid var(--line); }
+.mine { display: grid; gap: clamp(64px, 7vw, 100px); }
+.mine > div { display: grid; grid-template-columns: clamp(260px, 26vw, 460px) minmax(0, 1fr); gap: 24px 56px; align-items: start; }
+.mine h2 { font-size: clamp(32px, 4vw, 54px); }
+.mine h3 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -.03em; margin: 4px 0 18px; }
+.mine p { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.55; max-width: 50ch; text-wrap: pretty; }
+.mine p + p { margin-top: 16px; }
 .gallery { display: flex; flex-wrap: wrap; gap: 28px 20px; margin-top: 48px; }
 .gallery button { display: grid; gap: 10px; text-align: left; font-size: 16px; font-weight: 500; }
 .gallery img { height: 280px; width: auto; max-width: 100%; border-radius: 10px; object-fit: cover; transition: transform .25s; }
@@ -228,7 +234,7 @@ dt { font-weight: 700; }
   .wall { width: 120%; right: -10%; top: -24%; gap: 12px; }
   .wall div { gap: 12px; }
   .shade { background: linear-gradient(0deg, #000 48%, rgba(0, 0, 0, .72) 68%, rgba(0, 0, 0, .2)); }
-  .about, .three, .two, .facts, .brief, .challenge dl { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .mine > div, .about, .three, .two, .facts, .brief, .challenge dl { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .facts { padding: 28px 24px; gap: 28px; }
   .brief, .challenge dl { gap: 26px; }
   .about > div:first-child img { width: 220px; }

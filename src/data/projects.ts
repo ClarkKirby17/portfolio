@@ -31,8 +31,8 @@ export interface Project {
   /** A small diagram: boxes from left to right. */
   flow?: { name: string; text: string }[];
   challenges: { title: string; what: string; why: string; how: string; learned?: string }[];
-  team?: string;
-  contributions: string[];
+  /** Your title on the project, and what you did. */
+  role: { title: string; text: string };
   /** Every page of the app, in order. The first one is the main picture. These fill the slider at the top and the gallery. */
   gallery: { file: string; label: string }[];
   lessons: string[];
@@ -78,8 +78,7 @@ export const projects: Project[] = [
       { title: 'The AR scene became too heavy', what: 'At first, all eleven stories lived in one AR scene, and the app began to lag.', why: 'The phone had to load every hero, texture and sound at once, even when a pupil wanted to see only one story.', how: 'We gave each story a scene of its own. Pupils now choose a story first, so the phone loads only what that story needs.', learned: 'Load only what the person needs right now. It matters more on a phone than on my laptop.' },
       { title: 'Keeping the heroes in step with their voices', what: 'A hero’s movements could slowly drift away from his voice, which broke the feeling that he was really speaking.', why: 'Phones slow down when they’re busy, and the camera can lose sight of the card in the middle of a sentence.', how: 'The animations now follow the clock of the voice recording, so the hero always moves at the right moment, even after a pause.', learned: 'When two things have to stay together, let one of them lead.' },
     ],
-    team: 'Built for our capstone with Xynhel Deann Gerella, Ian Jasper Mendaro and Harry Dela Rosa.',
-    contributions: ['System development in Unity and C#'],
+    role: { title: 'System developer', text: 'I developed the app in Unity with C#. I worked on the story timeline, the AR scene for each hero, the timing between the voices and the animations, and the quiz.' },
     gallery: [
       { file: '01-home.webp', label: 'Home' },
       { file: '02-timeline.webp', label: 'The story timeline' },
@@ -132,8 +131,7 @@ export const projects: Project[] = [
       { title: 'Keeping scores honest', what: 'The games run in the browser, and anything in a browser can be changed by the person using it.', why: 'If the browser reported the score, a student could send a perfect one without ever playing.', how: 'The browser sends only the choices the player made, and the server grades them using its own copy of the questions.', learned: 'Never trust a result that comes from the browser.' },
       { title: 'Four kinds of users', what: 'The first version stored every role in a separate table.', why: 'That meant logging in and checking access had to be written, and fixed, four different ways.', how: 'The second version keeps everyone in one users table with a role, so there is one login and one access check for the whole site.', learned: 'A simple database makes everything built on top of it simpler.' },
     ],
-    team: 'A school group project.',
-    contributions: ['Front end and back end development', 'Database design', 'Game development in Phaser', 'Deployment to Vercel'],
+    role: { title: 'Developer', text: 'I worked on both the front end and the back end. I designed the database, developed games in Phaser, and put the site online with Vercel.' },
     gallery: [{ file: '01-landing-page.png', label: 'Landing page' }, { file: '03-waiting-for-approval.png', label: 'Waiting for approval' }, { file: '04-modules.png', label: 'Modules' }, { file: '02-game-list.png', label: 'The games' }],
     lessons: ['A good game can show whether a student understood the lesson, not only whether they memorized it.', 'Hiding a button isn’t security. The server has to check who is asking every single time.'],
   },
@@ -174,7 +172,7 @@ export const projects: Project[] = [
     challenges: [
       { title: 'Ringing while the app is closed', what: 'Kiri keeps your plans in a database that can be read only while the app is open.', why: 'Android often closes apps in the background, but an alarm that misses its time is no alarm at all.', how: 'Every time a plan changes, Kiri hands Android its own list of alarms, and a small service written in Java rings from that list.', learned: 'A web app inside a phone app can’t do everything. Some parts have to be written for Android itself.' },
     ],
-    contributions: ['Design', 'App development', 'Android alarm service', 'Testing'],
+    role: { title: 'Designer and developer', text: 'I designed the app and built its screens. I also wrote the Android service that rings the alarm, and tested everything on a phone.' },
     gallery: [
       { file: '01-home.png', label: 'Home' },
       { file: '02-add-menu.png', label: 'Add something' },
@@ -230,7 +228,7 @@ export const projects: Project[] = [
     challenges: [
       { title: 'One button for play, pause and resume', what: 'Each card has a single button that has to start its sound, pause it and continue it.', why: 'A sound can also end by itself, which could leave the button showing the wrong picture.', how: 'The button checks whether the sound is playing and changes its picture to match. It also remembers a pause, so the sound continues from where it stopped.', learned: 'Even a small button needs a plan for every state it can be in.' },
     ],
-    contributions: ['System development in Unity and C#'],
+    role: { title: 'System developer', text: 'I developed the app in Unity with C#. I set up the five card sets, placed the 3D models on their cards, and wrote the scripts for the menus and the sound button.' },
     gallery: [
       { file: '01-home.webp', label: 'Home' },
       { file: '02-choose-a-set.webp', label: 'Choose a set' },
