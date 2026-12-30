@@ -17,7 +17,7 @@ export const me = {
 export const facts: { icon: 'cap' | 'medal' | 'flag'; text: string }[] = [
   { icon: 'cap', text: 'Final-year IT student' },
   { icon: 'medal', text: 'Two awards at the CCS Research Exhibit 2026' },
-  { icon: 'flag', text: 'Top 4 in the Phoenix Hackathon' },
+  { icon: 'flag', text: 'Third Runner-Up at HealthForge 2026' },
 ];
 
 export const skills: { icon: 'ar' | 'web' | 'mobile'; name: string; text: string }[] = [
@@ -45,6 +45,6 @@ export const resumeSkills = [
 export const awards: { name: string; from: string; text: string; photo?: string; alt?: string; big?: string }[] = [
   { name: 'Best in IT Capstone', from: 'CCS Research Exhibit 2026', text: 'For AR Philippine History, the app that teaches Grade 5 and 6 pupils with 3D heroes. Awarded to our team of four on December 10, 2026.', photo: 'best-in-it-capstone.webp', alt: 'Certificate for Best in IT Capstone Category, with a gold first place medal' },
   { name: 'Best in Augmented Reality', from: 'CCS Research Exhibit 2026', text: 'A second award for the same app at the same exhibit, this time for its AR.', photo: 'best-in-augmented-reality.webp', alt: 'Certificate for Best in Augmented Reality' },
-  { name: 'Phoenix Hackathon', from: 'HealthForge 2026, PHOENIX Hub', text: 'We reached the top four in the PHOENIX Hub Healthcare Innovation Challenge.', big: 'Top 4' },
+  { name: 'Third Runner-Up', from: 'HealthForge 2026, PHOENIX Hub', text: 'For Team Agila’s entry in the PHOENIX Hub Healthcare Innovation Challenge, held by OLFU’s research center with DOST–PCHRD on July 14, 2026.', photo: 'healthforge-third-runner-up.webp', alt: 'Certificate of Recognition for Third Runner-Up at HealthForge 2026, awarded to Clark Kirby D. Normor' },
   { name: 'IT Specialist, twice', from: 'Certiport', text: 'Certified in Python and in Networking.', big: 'ITS' },
 ];
