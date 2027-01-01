@@ -4,7 +4,8 @@ import '../style.css';
 import Mark from '../components/Mark.astro';
 import Logo from '../components/Logo.astro';
 import { me } from '../data/site';
-const { title, about } = Astro.props as { title?: string; about: string };
+/** `image` is what people see when the link is shared. */
+const { title, about, image = '/share.jpg' } = Astro.props as { title?: string; about: string; image?: string };
 const nav = [['About', '/#about'], ['Experience', '/#experience'], ['Projects', '/#projects'], ['Contact', '#contact']];
 ---
 <!doctype html>
@@ -16,11 +17,17 @@ const nav = [['About', '/#about'], ['Experience', '/#experience'], ['Projects', 
     <meta name="description" content={about} />
     <meta property="og:title" content={title ?? me.name} />
     <meta property="og:description" content={about} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       // Dark first. The choice is remembered on this device.
       try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+      // The logo draws itself and your name slides up once per visit.
+      try { if (!sessionStorage.getItem('seen')) { sessionStorage.setItem('seen', '1'); document.documentElement.classList.add('first-look'); } } catch {}
     </script>
   </head>
   <body>

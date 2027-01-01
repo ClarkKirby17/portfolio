@@ -1,0 +1,5 @@
+---
+// The awards a project won, beside a medal.
+const { names } = Astro.props as { names: string[] };
+---
+<ul class="won">{names.map((n) => <li><svg viewBox="0 0 64 64" class="icon" aria-hidden="true"><path d="M22 4l10 18L42 4M14 4l12 20M50 4 38 24" /><circle cx="32" cy="42" r="17" /><path d="M28 38l5-4v17" /></svg>{n}</li>)}</ul>

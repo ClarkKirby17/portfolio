@@ -12,6 +12,9 @@ async function make(src: ImageMetadata): Promise<Picture> {
   return { url: await at(wide ? 1600 : 780), small: await at(wide ? 800 : 400), w: src.width, h: src.height, wide };
 }
 
+/** The original file, for making other sizes. */
+export const projectFile = (slug: string, file?: string) => (file && shots[`../assets/projects/${slug}/${file}`]) || null;
+
 /** A picture from src/assets/projects/<slug>/. Gives null if the file isn't there. */
 export async function projectPicture(slug: string, file?: string) {
   const src = file && shots[`../assets/projects/${slug}/${file}`];

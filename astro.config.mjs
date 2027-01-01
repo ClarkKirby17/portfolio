@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://portfolio-kohl-xi-kfzy7154ve.vercel.app',
+  site: 'https://clarkkirbynormor.vercel.app',
   build: { inlineStylesheets: 'auto' },
 });

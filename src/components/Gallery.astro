@@ -1,14 +1,19 @@
 ---
+// Your certificates as small cards. Click one with a photo to see it larger.
 import Arrow from './Arrow.astro';
-import { projectPicture } from '../data/pictures';
-const { slug, items } = Astro.props as { slug: string; items: { file: string; label: string }[] };
-const pics = (await Promise.all(items.map(async (i) => ({ ...i, p: await projectPicture(slug, i.file) })))).filter((i) => i.p);
+import { awardPicture } from '../data/pictures';
+import { awards } from '../data/site';
+const items = await Promise.all(awards.map(async (a) => ({ ...a, p: await awardPicture(a.photo) })));
+let n = 0;
 ---
-<div class="gallery">
-  {pics.map((i, n) => <button data-open={n} data-full={i.p!.url} data-label={i.label} aria-label={`See larger: ${i.label}`}><img src={i.p!.small} width={i.p!.w} height={i.p!.h} alt="" loading="lazy" /><span>{i.label}</span></button>)}
-</div>
-<dialog class="box" aria-label="Larger picture">
+<ul class="prizes">
+  {items.map((a) => <li data-pop>
+    {a.p ? <button data-open={n++} data-full={a.p.url} data-label={`${a.name}, ${a.from}`} data-alt={a.alt ?? a.name} aria-label={`See the certificate: ${a.name}`}><img src={a.p.small} width={a.p.w} height={a.p.h} alt="" loading="lazy" /></button> : <div class="say-big" aria-hidden="true"><span>{a.big}</span></div>}
+    <div><h3>{a.name}</h3><p class="from">{a.from}</p><p>{a.text}</p></div>
+  </li>)}
+</ul>
+<dialog class="box" aria-label="Certificate">
   <img alt="" /><p></p>
-  <Arrow back data-turn="-1" aria-label="Previous picture" /><Arrow data-turn="1" aria-label="Next picture" />
+  <Arrow back data-turn="-1" aria-label="Previous certificate" /><Arrow data-turn="1" aria-label="Next certificate" />
   <button class="close" data-close>Close</button>
 </dialog>

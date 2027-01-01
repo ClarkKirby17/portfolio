@@ -6,6 +6,8 @@ export const showMissing = false;
 export const me = {
   name: 'Clark Kirby Normor',
   role: 'System developer and final-year IT student. I build AR, web and mobile apps.',
+  /** Shown under your role at the top of the home page. */
+  proof: 'Best in IT Capstone and Best in Augmented Reality, CCS Research Exhibit 2026',
   about: 'I’m in my final year of IT at Our Lady of Fatima University. Most of what I know came from building apps for school, my capstone and a hackathon. I work on the whole app, from the database to the interface, and AR is the part I enjoy most.',
   email: 'clarkkirbynormor2005@gmail.com',
   github: 'https://github.com/ClarkKirby17',
@@ -20,12 +22,6 @@ export const facts: { icon: 'cap' | 'medal' | 'flag'; text: string }[] = [
   { icon: 'flag', text: 'Third Runner-Up at HealthForge 2026' },
 ];
 
-export const skills: { icon: 'ar' | 'web' | 'mobile'; name: string; text: string }[] = [
-  { icon: 'ar', name: 'AR apps', text: 'Unity apps that show 3D models on printed pages and cards.' },
-  { icon: 'web', name: 'Web systems', text: 'Websites with accounts, user roles and a database.' },
-  { icon: 'mobile', name: 'Mobile apps', text: 'Android apps that work offline.' },
-];
-
 export const path: { what: string; where: string; when: string; more?: string }[] = [
   { what: 'BS Information Technology', where: 'Our Lady of Fatima University', when: '2023 to now' },
   { what: 'Data encoder', where: 'BNB Car Rental', when: 'Jan 2022 to June 2023', more: 'Kept customer and vehicle rental records accurate, organized the digital files so they were quicker to find, and helped with daily office work.' },
@@ -36,9 +32,9 @@ export const tools = ['Unity', 'C#', 'React', 'Next.js', 'TypeScript', 'Tailwind
 
 export const resumeSkills = [
   { name: 'Languages', list: 'JavaScript, TypeScript, PHP, Python, C#, Lua' },
-  { name: 'Front end', list: 'React, HTML, CSS, Tailwind CSS' },
-  { name: 'Data', list: 'PostgreSQL, MySQL, Firebase' },
-  { name: 'Apps and tools', list: 'Unity, Flutter, Git, GitHub, Figma' },
+  { name: 'Front end', list: 'React, Next.js, HTML, CSS, Tailwind CSS' },
+  { name: 'Data', list: 'PostgreSQL, MySQL, Supabase, Firebase' },
+  { name: 'Apps and tools', list: 'Unity, Flutter, Capacitor, Git, GitHub, Figma' },
 ];
 
 /** `photo` is a file in src/assets/awards/. Without one, `big` is shown in large type. */

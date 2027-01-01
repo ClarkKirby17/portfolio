@@ -13,6 +13,10 @@ export interface Project {
   kinds: Kind[];
   year: string;
   line: string;
+  /** Awards this project won. They show on its card and at the top of its page. */
+  awards?: string[];
+  /** Another name people will see for it. */
+  alsoCalled?: string;
   cover: Pic;
   /** Shown under the slider. */
   coverNote?: string;
@@ -33,7 +37,7 @@ export interface Project {
   challenges: { title: string; what: string; why: string; how: string; learned?: string }[];
   /** Your title on the project, and what you did. */
   role: { title: string; text: string };
-  /** Every page of the app, in order. The first one is the main picture. These fill the slider at the top and the gallery. */
+  /** Every page of the app, in order. The first one is the main picture. These fill the slider at the top. */
   gallery: { file: string; label: string }[];
   lessons: string[];
 }
@@ -46,7 +50,9 @@ export const projects: Project[] = [
     kinds: ['AR', 'Mobile'],
     year: '2026',
     line: 'Point your phone at a card and watch a hero from Philippine history stand up to tell his own story.',
-    cover: { file: '00-cover.webp', alt: 'The Philippine History Explorer home screen on a phone, beside Lapu-Lapu standing on his card' },
+    awards: ['Best in IT Capstone', 'Best in Augmented Reality'],
+    alsoCalled: 'Inside the app, it’s called Philippine History Explorer.',
+    cover: { file: '00-cover.webp', alt: 'Title art for Philippine History Explorer: a sailboat crossing an old map between islands' },
     coverNote: 'Screens from the app running in Unity with a simulated camera, so the background is plain. On a phone, you see the real table.',
     stack: ['Unity', 'C#', 'Vuforia', 'Android'],
     links: {},
@@ -107,7 +113,7 @@ export const projects: Project[] = [
     problem: 'Networks are invisible, which makes them hard to learn from text alone. A student can memorize what a router does and still not know what to do with one. For instructors, it’s just as hard to tell who is falling behind until the exam results come in.',
     solution: 'NetQuest lets students practice what they read. They route packets, defend a firewall and configure a router inside a game, and they move forward only when they’ve understood the lesson. Because every result is saved, instructors can see where a student is stuck while there’s still time to help.',
     features: [
-      { title: 'Games that check the lesson', text: 'Students route a packet, defend a firewall or set up a router from a command line. The questions are part of the game, and the result decides whether the next module opens.', pic: { file: '02-game-list.png', alt: 'List of NetQuest games' } },
+      { title: 'Games that check the lesson', text: 'Students route a packet, defend a firewall or set up a router from a command line. The questions are part of the game, and the result decides whether the next module opens.', pic: { file: '05-router-racing.webp', alt: 'Router Racing, with a question about routers and the answers on signs in the road' } },
       { title: 'Modules that open in order', text: 'Each module builds on the one before it, so students take them in order. The server decides which lessons are open, and guessing a link won’t get anyone past it.', pic: { file: '04-modules.png', alt: 'The Modules page, with the next modules locked' } },
       { title: 'A portal for each role', text: 'Students, instructors and admins each see the pages made for them, and instructors get reports that show how their class is doing.', pic: { file: '03-waiting-for-approval.png', alt: 'The page a student sees while waiting for approval' } },
     ],
@@ -116,7 +122,7 @@ export const projects: Project[] = [
         { title: 'Register', text: 'Choose your course and section, then enter the code sent to your email.', pic: { file: '01-landing-page.png', alt: 'NetQuest landing page' } },
         { title: 'Wait for approval', text: 'Your instructor approves you, and you’re in.', pic: { file: '03-waiting-for-approval.png', alt: 'The page a student sees while waiting for approval' } },
         { title: 'Read the lessons', text: 'Go through the module one page at a time.', pic: { file: '04-modules.png', alt: 'The Modules page, with the next modules locked' } },
-        { title: 'Pass the game', text: 'Finish the module’s game to open the next one.', pic: { file: '02-game-list.png', alt: 'List of NetQuest games' } },
+        { title: 'Pass the game', text: 'Finish the module’s game to open the next one.', pic: { file: '06-firewall-defense.webp', alt: 'Firewall Defense, with traffic moving along four lanes toward the firewall' } },
       ] },
     ],
     tech: [
@@ -132,7 +138,7 @@ export const projects: Project[] = [
       { title: 'Four kinds of users', what: 'The first version stored every role in a separate table.', why: 'That meant logging in and checking access had to be written, and fixed, four different ways.', how: 'The second version keeps everyone in one users table with a role, so there is one login and one access check for the whole site.', learned: 'A simple database makes everything built on top of it simpler.' },
     ],
     role: { title: 'Developer', text: 'I worked on both the front end and the back end. I designed the database, developed games in Phaser, and put the site online with Vercel.' },
-    gallery: [{ file: '01-landing-page.png', label: 'Landing page' }, { file: '03-waiting-for-approval.png', label: 'Waiting for approval' }, { file: '04-modules.png', label: 'Modules' }, { file: '02-game-list.png', label: 'The games' }],
+    gallery: [{ file: '01-landing-page.png', label: 'Landing page' }, { file: '03-waiting-for-approval.png', label: 'Waiting for approval' }, { file: '04-modules.png', label: 'Modules' }, { file: '02-game-list.png', label: 'The games' }, { file: '05-router-racing.webp', label: 'Playing Router Racing' }, { file: '06-firewall-defense.webp', label: 'Playing Firewall Defense' }],
     lessons: ['A good game can show whether a student understood the lesson, not only whether they memorized it.', 'Hiding a button isn’t security. The server has to check who is asking every single time.'],
   },
   {
@@ -142,7 +148,7 @@ export const projects: Project[] = [
     kinds: ['Mobile'],
     year: '2026',
     line: 'An offline planner with an alarm that makes sure you keep your promises to yourself.',
-    cover: { file: '00-cover.webp', alt: 'The Kiri home screen on a phone, with stickers from the app' },
+    cover: { file: '00-cover.webp', alt: 'Title art for Kiri: a smiling popsicle waving on a pink polka dot background' },
     stack: ['TypeScript', 'React', 'Capacitor', 'Tailwind CSS', 'SQLite', 'Java'],
     links: {},
     access: 'Kiri is installed from a file and isn’t in the Play Store, so here is how it works in pictures.',
@@ -199,7 +205,7 @@ export const projects: Project[] = [
     kinds: ['AR', 'Mobile'],
     year: '2026',
     line: 'Printed flashcards that turn into 3D animals, colors, fruits, numbers and shapes.',
-    cover: { file: '00-cover.webp', alt: 'The FlashWise home screen on a phone, beside a 3D tiger standing on its flashcard' },
+    cover: { file: '00-cover.webp', alt: 'Title art for FlashWise: two storybook houses in a garden under the FlashWise logo' },
     coverNote: 'Screens from the app running in Unity with a simulated camera, so the background is plain. On a phone, you see the real table.',
     stack: ['Unity', 'C#', 'Vuforia', 'Android'],
     links: {},
