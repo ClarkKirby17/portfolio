@@ -23,7 +23,7 @@ const icons = {
 ---
 <Page about={`${me.name}. ${me.role}`}>
   <section class="open inv">
-    <div class="wall" aria-hidden="true">{[0, 1, 2].map((n) => <div class={`c${n}`}>{col(n).map((p) => <img src={p.small} width={p.w} height={p.h} alt="" />)}</div>)}</div>
+    <div class="wall" aria-hidden="true">{[0, 1, 2].map((n) => <div class={`c${n}`}>{col(n).map((p) => <img src={p.small} width={p.w} height={p.h} class:list={{ tall: p.h > p.w * 1.6 }} alt="" />)}</div>)}</div>
     <div class="shade"></div>
     <div class="hi">
       <p class="hello">Hi, I’m</p>
